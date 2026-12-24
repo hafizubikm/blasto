@@ -1,5 +1,11 @@
 # Blasto development review
 
+## Instructions after the website move
+
+The website source left this repository in PR #277. `AGENTS.md`, `CLAUDE.md` and the pull request template still told contributors to edit `website/home.blasto` and run `node website/build-docs.mjs`. They now point to `blastoinc/website` and to `python3 scripts/generate-docs.py`, which builds `docs/generated/`. `ai/job_016.mjs` reads the growth build spec from `spec/website/` again and passes. The tour comparison in the [assistant guide](ai/README.md#which-tour-build-missed-a-seat) copies the `.blastospec` reports the checker expects. The [Homebrew guide](packaging/homebrew/README.md) names 0.6.0, the version the formula pins.
+
+Remaining work. The Cargo, npm, Windows and SDK guides and `docs/language/` still show 0.5.0 commands. Check each registry before changing them, then rebuild `docs/generated/`. Older entries here and in `docs/handoffs/` still link to removed `website/` files. No compiler was built for this change, so the Rust suites and the generated docs check await GitHub Actions. Nothing was published.
+
 ## Mail, shops and office modules
 
 The source preview adds REST modules for Gmail, Google Docs, Sheets, Slides, Calendar and Contacts, Outlook, OneDrive, Teams, Microsoft Calendar, Fastmail, Shopify, WooCommerce, Square, PayPal, Amazon, X, Meta, LinkedIn, YouTube, TikTok, Reddit, Airtable, Asana, Jira, ClickUp, Trello, Calendly and DocuSign. Native programs and Workers send the same HTTPS calls. `urlEnv` can point at `http://127.0.0.1` for tests.
